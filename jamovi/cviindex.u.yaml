@@ -21,11 +21,51 @@ children:
             name: label
             maxItemCount: 1
             isTarget: true
+      - type: TargetLayoutBox
+        label: Subscale / domain (optional)
+        children:
+          - type: VariablesListBox
+            name: subscale
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Round 2 raters (optional)
+        children:
+          - type: VariablesListBox
+            name: round2
+            isTarget: true
   - type: LayoutBox
     margin: large
     children:
       - type: ComboBox
         name: cutoff
+  - type: CollapseBox
+    label: Additional statistics
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: CheckBox
+        name: ci
+        children:
+          - type: TextBox
+            name: ciWidth
+            format: number
+            enable: (ci)
+      - type: CheckBox
+        name: aiken
+      - type: CheckBox
+        name: gwet
+      - type: CheckBox
+        name: plan
+        children:
+          - type: TextBox
+            name: planP
+            format: number
+            enable: (plan)
+          - type: TextBox
+            name: planHW
+            format: number
+            enable: (plan)
   - type: CollapseBox
     label: Charts
     collapsed: false

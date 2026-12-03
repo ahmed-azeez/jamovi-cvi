@@ -3,7 +3,7 @@ name:  cvrIndex
 title: Content Validity Ratio (CVR)
 menuGroup: Validity
 menuTitle: Content Validity Ratio (CVR)
-version: '0.1.0'
+version: '0.2.0'
 jas: '1.2'
 
 description:
@@ -34,12 +34,72 @@ options:
         - factor
         - id
 
+    - name: subscale
+      title: Subscale / domain (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+    - name: round2
+      title: Round 2 raters (optional)
+      type: Variables
+      default: []
+      suggested:
+        - ordinal
+        - continuous
+      permitted:
+        - numeric
+
     - name: alpha
       title: Significance level (α)
       type: Number
       min: 0.001
       max: 0.2
       default: 0.05
+
+    - name: ci
+      title: Confidence intervals
+      type: Bool
+      default: false
+
+    - name: ciWidth
+      title: Confidence level (%)
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+    - name: aiken
+      title: Aiken's V (score CI and exact p)
+      type: Bool
+      default: false
+
+    - name: gwet
+      title: Panel agreement (Gwet's AC1 and AC2)
+      type: Bool
+      default: false
+
+    - name: plan
+      title: Panel-size planning
+      type: Bool
+      default: false
+
+    - name: planP
+      title: Expected proportion agreeing
+      type: Number
+      min: 0.5
+      max: 0.99
+      default: 0.85
+
+    - name: planHW
+      title: Desired CI half-width
+      type: Number
+      min: 0.01
+      max: 0.5
+      default: 0.10
 
     - name: plotItems
       title: CVR by item

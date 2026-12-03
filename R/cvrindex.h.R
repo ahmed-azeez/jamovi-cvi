@@ -8,7 +8,16 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         initialize = function(
             raters = NULL,
             label = NULL,
+            subscale = NULL,
+            round2 = list(),
             alpha = 0.05,
+            ci = FALSE,
+            ciWidth = 95,
+            aiken = FALSE,
+            gwet = FALSE,
+            plan = FALSE,
+            planP = 0.85,
+            planHW = 0.1,
             plotItems = TRUE,
             plotDonut = TRUE,
             plotRaters = FALSE,
@@ -40,12 +49,63 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 permitted=list(
                     "factor",
                     "id"))
+            private$..subscale <- jmvcore::OptionVariable$new(
+                "subscale",
+                subscale,
+                default=NULL,
+                suggested=list(
+                    "nominal"),
+                permitted=list(
+                    "factor"))
+            private$..round2 <- jmvcore::OptionVariables$new(
+                "round2",
+                round2,
+                default=list(),
+                suggested=list(
+                    "ordinal",
+                    "continuous"),
+                permitted=list(
+                    "numeric"))
             private$..alpha <- jmvcore::OptionNumber$new(
                 "alpha",
                 alpha,
                 min=0.001,
                 max=0.2,
                 default=0.05)
+            private$..ci <- jmvcore::OptionBool$new(
+                "ci",
+                ci,
+                default=FALSE)
+            private$..ciWidth <- jmvcore::OptionNumber$new(
+                "ciWidth",
+                ciWidth,
+                min=50,
+                max=99.9,
+                default=95)
+            private$..aiken <- jmvcore::OptionBool$new(
+                "aiken",
+                aiken,
+                default=FALSE)
+            private$..gwet <- jmvcore::OptionBool$new(
+                "gwet",
+                gwet,
+                default=FALSE)
+            private$..plan <- jmvcore::OptionBool$new(
+                "plan",
+                plan,
+                default=FALSE)
+            private$..planP <- jmvcore::OptionNumber$new(
+                "planP",
+                planP,
+                min=0.5,
+                max=0.99,
+                default=0.85)
+            private$..planHW <- jmvcore::OptionNumber$new(
+                "planHW",
+                planHW,
+                min=0.01,
+                max=0.5,
+                default=0.1)
             private$..plotItems <- jmvcore::OptionBool$new(
                 "plotItems",
                 plotItems,
@@ -73,7 +133,16 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
             self$.addOption(private$..raters)
             self$.addOption(private$..label)
+            self$.addOption(private$..subscale)
+            self$.addOption(private$..round2)
             self$.addOption(private$..alpha)
+            self$.addOption(private$..ci)
+            self$.addOption(private$..ciWidth)
+            self$.addOption(private$..aiken)
+            self$.addOption(private$..gwet)
+            self$.addOption(private$..plan)
+            self$.addOption(private$..planP)
+            self$.addOption(private$..planHW)
             self$.addOption(private$..plotItems)
             self$.addOption(private$..plotDonut)
             self$.addOption(private$..plotRaters)
@@ -84,7 +153,16 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         raters = function() private$..raters$value,
         label = function() private$..label$value,
+        subscale = function() private$..subscale$value,
+        round2 = function() private$..round2$value,
         alpha = function() private$..alpha$value,
+        ci = function() private$..ci$value,
+        ciWidth = function() private$..ciWidth$value,
+        aiken = function() private$..aiken$value,
+        gwet = function() private$..gwet$value,
+        plan = function() private$..plan$value,
+        planP = function() private$..planP$value,
+        planHW = function() private$..planHW$value,
         plotItems = function() private$..plotItems$value,
         plotDonut = function() private$..plotDonut$value,
         plotRaters = function() private$..plotRaters$value,
@@ -94,7 +172,16 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     private = list(
         ..raters = NA,
         ..label = NA,
+        ..subscale = NA,
+        ..round2 = NA,
         ..alpha = NA,
+        ..ci = NA,
+        ..ciWidth = NA,
+        ..aiken = NA,
+        ..gwet = NA,
+        ..plan = NA,
+        ..planP = NA,
+        ..planHW = NA,
         ..plotItems = NA,
         ..plotDonut = NA,
         ..plotRaters = NA,
@@ -110,6 +197,10 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         notes = function() private$.items[["notes"]],
         scale = function() private$.items[["scale"]],
         items = function() private$.items[["items"]],
+        agreement = function() private$.items[["agreement"]],
+        subscales = function() private$.items[["subscales"]],
+        rounds = function() private$.items[["rounds"]],
+        planning = function() private$.items[["planning"]],
         interp = function() private$.items[["interp"]],
         plotItems = function() private$.items[["plotItems"]],
         plotDonut = function() private$.items[["plotDonut"]],
@@ -137,7 +228,11 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha"),
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth"),
                 columns=list(
                     list(
                         `name`="measure", 
@@ -147,6 +242,18 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="value", 
                         `title`="Value", 
                         `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
                     list(
                         `name`="benchmark", 
                         `title`="Benchmark", 
@@ -163,7 +270,12 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha"),
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth",
+                    "aiken"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -176,11 +288,184 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="CVR", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
                         `type`="number", 
-                        `format`="zto"),
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
                     list(
                         `name`="decision", 
                         `title`="Decision", 
+                        `type`="text"),
+                    list(
+                        `name`="aikV", 
+                        `title`="V", 
+                        `type`="number", 
+                        `superTitle`="Aiken's V", 
+                        `visible`="(aiken)"),
+                    list(
+                        `name`="aikLower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `superTitle`="Aiken's V", 
+                        `visible`="(aiken)"),
+                    list(
+                        `name`="aikUpper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="Aiken's V", 
+                        `visible`="(aiken)"),
+                    list(
+                        `name`="aikP", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue", 
+                        `superTitle`="Aiken's V", 
+                        `visible`="(aiken)"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="agreement",
+                title="Panel agreement",
+                rows=0,
+                visible="(gwet)",
+                clearWith=list(
+                    "raters",
+                    "label",
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="measure", 
+                        `title`="", 
+                        `type`="text"),
+                    list(
+                        `name`="value", 
+                        `title`="Value", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="95% CI", 
+                        `visible`="(ci)"),
+                    list(
+                        `name`="interp", 
+                        `title`="Interpretation", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="subscales",
+                title="Results by subscale",
+                rows=0,
+                visible="(subscale)",
+                clearWith=list(
+                    "raters",
+                    "label",
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="sub", 
+                        `title`="Subscale", 
+                        `type`="text"),
+                    list(
+                        `name`="k", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="v1", 
+                        `title`="Mean CVR", 
+                        `type`="number"),
+                    list(
+                        `name`="v2", 
+                        `title`="Lawshe's CVI", 
+                        `type`="number"),
+                    list(
+                        `name`="ret", 
+                        `title`="Retained", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="rounds",
+                title="Round 1 vs Round 2",
+                rows=0,
+                visible="(round2)",
+                clearWith=list(
+                    "raters",
+                    "label",
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="r1", 
+                        `title`="Round 1", 
+                        `type`="number", 
+                        `superTitle`="CVR"),
+                    list(
+                        `name`="r2", 
+                        `title`="Round 2", 
+                        `type`="number", 
+                        `superTitle`="CVR"),
+                    list(
+                        `name`="change", 
+                        `title`="Change", 
+                        `type`="number"),
+                    list(
+                        `name`="dec1", 
+                        `title`="Round 1", 
+                        `type`="text", 
+                        `superTitle`="Decision"),
+                    list(
+                        `name`="dec2", 
+                        `title`="Round 2", 
+                        `type`="text", 
+                        `superTitle`="Decision"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="planning",
+                title="Panel-size planning",
+                rows=0,
+                visible="(plan)",
+                clearWith=list(
+                    "planP",
+                    "planHW",
+                    "ciWidth",
+                    "raters"),
+                columns=list(
+                    list(
+                        `name`="measure", 
+                        `title`="", 
+                        `type`="text"),
+                    list(
+                        `name`="value", 
+                        `title`="", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -190,7 +475,13 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth",
+                    "aiken",
+                    "gwet")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotItems",
@@ -202,7 +493,11 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotDonut",
@@ -214,7 +509,11 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotRaters",
@@ -226,7 +525,11 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotDist",
@@ -238,7 +541,11 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="report",
@@ -247,7 +554,13 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "raters",
                     "label",
-                    "alpha")))
+                    "subscale",
+                    "round2",
+                    "alpha",
+                    "ci",
+                    "ciWidth",
+                    "aiken",
+                    "gwet")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="refs",
@@ -261,7 +574,7 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "cvijamovi",
                 name = "cvrIndex",
-                version = c(0,1,0),
+                version = c(0,2,0),
                 options = options,
                 results = cvrIndexResults$new(options=options),
                 data = data,
@@ -281,7 +594,16 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param data .
 #' @param raters .
 #' @param label .
+#' @param subscale .
+#' @param round2 .
 #' @param alpha .
+#' @param ci .
+#' @param ciWidth .
+#' @param aiken .
+#' @param gwet .
+#' @param plan .
+#' @param planP .
+#' @param planHW .
 #' @param plotItems .
 #' @param plotDonut .
 #' @param plotRaters .
@@ -293,6 +615,10 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$scale} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$items} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$agreement} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$subscales} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$rounds} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$planning} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$interp} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$plotItems} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$plotDonut} \tab \tab \tab \tab \tab an image \cr
@@ -313,7 +639,16 @@ cvrIndex <- function(
     data,
     raters,
     label = NULL,
+    subscale = NULL,
+    round2 = list(),
     alpha = 0.05,
+    ci = FALSE,
+    ciWidth = 95,
+    aiken = FALSE,
+    gwet = FALSE,
+    plan = FALSE,
+    planP = 0.85,
+    planHW = 0.1,
     plotItems = TRUE,
     plotDonut = TRUE,
     plotRaters = FALSE,
@@ -326,17 +661,31 @@ cvrIndex <- function(
 
     if ( ! missing(raters)) raters <- jmvcore::resolveQuo(jmvcore::enquo(raters))
     if ( ! missing(label)) label <- jmvcore::resolveQuo(jmvcore::enquo(label))
+    if ( ! missing(subscale)) subscale <- jmvcore::resolveQuo(jmvcore::enquo(subscale))
+    if ( ! missing(round2)) round2 <- jmvcore::resolveQuo(jmvcore::enquo(round2))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(raters), raters, NULL),
-            `if`( ! missing(label), label, NULL))
+            `if`( ! missing(label), label, NULL),
+            `if`( ! missing(subscale), subscale, NULL),
+            `if`( ! missing(round2), round2, NULL))
 
+    for (v in subscale) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
 
     options <- cvrIndexOptions$new(
         raters = raters,
         label = label,
+        subscale = subscale,
+        round2 = round2,
         alpha = alpha,
+        ci = ci,
+        ciWidth = ciWidth,
+        aiken = aiken,
+        gwet = gwet,
+        plan = plan,
+        planP = planP,
+        planHW = planHW,
         plotItems = plotItems,
         plotDonut = plotDonut,
         plotRaters = plotRaters,

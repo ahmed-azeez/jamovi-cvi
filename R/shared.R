@@ -143,21 +143,29 @@ kappa_rating <- function(kappa) {
 .plot_items <- function(x) {
   L <- .labels(x$type); it <- x$items
   val <- if (x$type == "cvr") it$CVR else it[[4]]
+  hasci <- !is.null(it$Lower)
   d <- data.frame(item = factor(it$Item, levels = rev(unique(it$Item))), value = val,
                   decision = factor(it$Decision, levels = names(.col_dec)),
                   lab = .f2(val), hj = ifelse(val < 0, 1.2, -0.2))
+  # value labels sit just beyond the bar, or beyond the CI whisker when intervals are shown
+  d$labx <- val
+  if (hasci) { d$lo <- it$Lower; d$hi <- it$Upper; d$labx <- ifelse(val < 0, d$lo, d$hi) }
   cut <- if (x$type == "cvr") x$critical$cvr_critical else x$cutoff
-  lims <- if (x$type == "cvr") c(-1.15, 1.15) else c(0, 1.12)
+  lims <- if (x$type == "cvr") c(-1.2, 1.2) else c(0, if (hasci) 1.18 else 1.12)
   g <- ggplot2::ggplot(d, ggplot2::aes(x = value, y = item, fill = decision)) +
-    ggplot2::geom_col(width = 0.62) +
-    ggplot2::geom_text(ggplot2::aes(label = lab, hjust = hj), size = 3.4, fontface = "bold") +
+    ggplot2::geom_col(width = 0.62)
+  if (hasci) g <- g + ggplot2::geom_errorbar(ggplot2::aes(xmin = lo, xmax = hi), width = 0.3,
+                                             colour = "grey25", orientation = "y")
+  g <- g +
+    ggplot2::geom_text(ggplot2::aes(x = labx, label = lab, hjust = hj), size = 3.4, fontface = "bold") +
     ggplot2::scale_fill_manual(values = .col_dec, drop = FALSE, name = NULL) +
     ggplot2::scale_x_continuous(limits = lims, breaks = if (x$type == "cvr") seq(-1, 1, .5) else seq(0, 1, .2)) +
     ggplot2::labs(title = paste0(L$I, " by item"), x = L$I, y = NULL,
                   subtitle = paste0("N = ", x$N, " ", L$raters,
                                     if (!is.na(cut)) paste0("; dashed line = ",
                                       if (x$type == "cvr") "critical CVR " else "cut-off ",
-                                      if (x$type == "cvr") .f3(cut) else .f2(cut)) else "")) +
+                                      if (x$type == "cvr") .f3(cut) else .f2(cut)) else "",
+                                    if (hasci) "; whiskers = confidence interval" else "")) +
     .theme() + ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
   if (x$type == "cvr") g <- g + ggplot2::geom_vline(xintercept = 0, colour = "grey55")
   if (!is.na(cut)) g <- g + ggplot2::geom_vline(xintercept = cut, linetype = "dashed", linewidth = 0.7)

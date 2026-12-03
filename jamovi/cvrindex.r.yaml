@@ -16,7 +16,11 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
       columns:
         - name: measure
           title: ''
@@ -24,6 +28,16 @@ items:
         - name: value
           title: Value
           type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
         - name: benchmark
           title: Benchmark
           type: text
@@ -38,7 +52,12 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
+        - aiken
       columns:
         - name: item
           title: Item
@@ -49,9 +68,158 @@ items:
         - name: value
           title: CVR
           type: number
-          format: zto
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
         - name: decision
           title: Decision
+          type: text
+        - name: aikV
+          title: V
+          type: number
+          superTitle: Aiken's V
+          visible: (aiken)
+        - name: aikLower
+          title: Lower
+          type: number
+          superTitle: Aiken's V
+          visible: (aiken)
+        - name: aikUpper
+          title: Upper
+          type: number
+          superTitle: Aiken's V
+          visible: (aiken)
+        - name: aikP
+          title: p
+          type: number
+          format: zto,pvalue
+          superTitle: Aiken's V
+          visible: (aiken)
+
+    - name: agreement
+      title: Panel agreement
+      type: Table
+      rows: 0
+      visible: (gwet)
+      clearWith:
+        - raters
+        - label
+        - subscale
+        - round2
+        - alpha
+        - ci
+        - ciWidth
+      columns:
+        - name: measure
+          title: ''
+          type: text
+        - name: value
+          title: Value
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: 95% CI
+          visible: (ci)
+        - name: interp
+          title: Interpretation
+          type: text
+
+    - name: subscales
+      title: Results by subscale
+      type: Table
+      rows: 0
+      visible: (subscale)
+      clearWith:
+        - raters
+        - label
+        - subscale
+        - round2
+        - alpha
+        - ci
+        - ciWidth
+      columns:
+        - name: sub
+          title: Subscale
+          type: text
+        - name: k
+          title: Items
+          type: integer
+        - name: v1
+          title: Mean CVR
+          type: number
+        - name: v2
+          title: "Lawshe's CVI"
+          type: number
+        - name: ret
+          title: Retained
+          type: text
+
+    - name: rounds
+      title: Round 1 vs Round 2
+      type: Table
+      rows: 0
+      visible: (round2)
+      clearWith:
+        - raters
+        - label
+        - subscale
+        - round2
+        - alpha
+        - ci
+        - ciWidth
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: r1
+          title: Round 1
+          type: number
+          superTitle: CVR
+        - name: r2
+          title: Round 2
+          type: number
+          superTitle: CVR
+        - name: change
+          title: Change
+          type: number
+        - name: dec1
+          title: Round 1
+          type: text
+          superTitle: Decision
+        - name: dec2
+          title: Round 2
+          type: text
+          superTitle: Decision
+
+    - name: planning
+      title: Panel-size planning
+      type: Table
+      rows: 0
+      visible: (plan)
+      clearWith:
+        - planP
+        - planHW
+        - ciWidth
+        - raters
+      columns:
+        - name: measure
+          title: ''
+          type: text
+        - name: value
+          title: ''
           type: text
 
     - name: interp
@@ -61,7 +229,13 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
+        - aiken
+        - gwet
 
     - name: plotItems
       title: CVR by item
@@ -73,7 +247,11 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
 
     - name: plotDonut
       title: Items by decision
@@ -85,7 +263,11 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
 
     - name: plotRaters
       title: Rater profile
@@ -97,7 +279,11 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
 
     - name: plotDist
       title: Rating distribution
@@ -109,7 +295,11 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
 
     - name: report
       title: Methods and Results text
@@ -118,7 +308,13 @@ items:
       clearWith:
         - raters
         - label
+        - subscale
+        - round2
         - alpha
+        - ci
+        - ciWidth
+        - aiken
+        - gwet
 
     - name: refs
       title: References
