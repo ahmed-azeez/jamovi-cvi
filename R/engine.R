@@ -133,7 +133,7 @@
       row$agree <- paste0(it$Essential[i], "/", N); row$value <- it$CVR[i]
     } else {
       row$agree <- paste0(it$Agree[i], "/", N); row$value <- it[[4]][i]; row$ua <- it$UA[i]
-      if (type == "cvi") { row$kappa <- round(it$Kappa[i], 3) + 0; row$kappaRating <- it$Kappa_rating[i] }
+      if (type == "cvi") { row$kappa <- if (abs(it$Kappa[i]) < 0.005) 0 else it$Kappa[i]; row$kappaRating <- it$Kappa_rating[i] }
     }
     R$items$addRow(rowKey = i, values = row)
   }
