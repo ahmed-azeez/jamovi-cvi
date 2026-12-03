@@ -2,3 +2,4 @@
 ^.*\.jmo$
 ^README\.md$
 ^templates$
+^sideload$

@@ -14,7 +14,13 @@ Each analysis also shows a plain-language interpretation, four charts (item bars
 
 **From the jamovi library (recommended, once published):** in jamovi click **Modules (+) → jamovi library → Available**, search for *cvi* and click **Install**.
 
-**Sideload (before publication):** download the `.jmo` file from the [Releases](https://github.com/ahmed-azeez/jamovi-cvi/releases) page, then in jamovi go to **Modules (+) → jamovi library → Sideload** and choose the file. A `.jmo` works only on the jamovi setup it was built for (the file name says which).
+**Sideload (before publication):** download the `.jmo` file for your setup, then in jamovi go to **Modules (+) → jamovi library → Sideload** and choose the file.
+
+| Setup | File |
+|---|---|
+| Windows 64-bit, jamovi with R 4.5.0 | [cvijamovi_0.1.0_windows-x64_jamovi-R4.5.0.jmo](https://github.com/ahmed-azeez/jamovi-cvi/raw/main/sideload/cvijamovi_0.1.0_windows-x64_jamovi-R4.5.0.jmo) |
+
+A `.jmo` works only on the jamovi setup it was built for. If jamovi says the module "needs to be updated", your jamovi uses a different R version: install from the jamovi library instead (or open an issue).
 
 ## Use
 

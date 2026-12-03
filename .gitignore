@@ -3,3 +3,4 @@ build/
 inst/
 .Rproj.user
 .Rhistory
+!sideload/*.jmo
