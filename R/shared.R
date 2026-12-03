@@ -171,24 +171,31 @@ kappa_rating <- function(kappa) {
   d <- d[d$n > 0, ]
   d$pct <- d$n / sum(d$n)
   d$lab <- paste0(d$n, " (", formatC(100 * d$pct, format = "f", digits = 2), "%)")
+  # angle of each slice's middle: stacking starts with the last level at 12 o'clock and runs anticlockwise
+  ord <- rev(seq_len(nrow(d)))
+  mid <- numeric(nrow(d)); acc <- 0
+  for (k in ord) { mid[k] <- acc + d$pct[k] / 2; acc <- acc + d$pct[k] }
+  side <- sin(2 * pi * mid)            # > 0: left half of the circle
+  d$hj <- ifelse(side > 0.2, 1, ifelse(side < -0.2, 0, 0.5))
   key <- if (x$type == "cvr") c(Retain = "Retain (significant CVR)", Revise = "Revise (0 < CVR < critical)",
                                 Eliminate = "Eliminate (CVR \u2264 0)") else
     c(Retain = paste0("Retain (\u2265 ", .f2(x$cutoff), ")"), Revise = "Revise (0.70 to cut-off)",
       Eliminate = "Eliminate (< 0.70)")
   ggplot2::ggplot(d, ggplot2::aes(x = 2, y = n, fill = decision)) +
     ggplot2::geom_col(width = 1, colour = "white", linewidth = 1.2) +
-    ggplot2::geom_text(ggplot2::aes(x = 2.85, label = lab), position = ggplot2::position_stack(vjust = 0.5),
+    ggplot2::geom_text(ggplot2::aes(x = 2.75, label = lab, hjust = hj), position = ggplot2::position_stack(vjust = 0.5),
                        size = 3.8, fontface = "bold") +
     ggplot2::annotate("text", x = 0.5, y = 0, label = paste0(x$K, "\nitems"), size = 5, fontface = "bold",
                       lineheight = 0.9) +
     ggplot2::coord_polar(theta = "y", direction = -1, clip = "off") +
-    ggplot2::scale_x_continuous(limits = c(0.5, 3.1)) +
+    ggplot2::scale_x_continuous(limits = c(0.5, 2.9)) +
     ggplot2::scale_fill_manual(values = .col_dec, labels = key, drop = FALSE, name = NULL) +
     ggplot2::labs(title = "Items by decision", subtitle = paste0(L$I, ", N = ", x$N, " ", L$raters)) +
     ggplot2::theme_void(base_size = 12) +
     ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"),
                    plot.subtitle = ggplot2::element_text(colour = "grey35"),
-                   legend.position = "left", plot.margin = ggplot2::margin(10, 20, 10, 10))
+                   legend.position = "left", legend.box.spacing = ggplot2::unit(70, "pt"),
+                   plot.margin = ggplot2::margin(10, 80, 10, 10))
 }
 
 .plot_raters <- function(x) {
