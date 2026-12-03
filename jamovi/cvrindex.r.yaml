@@ -1,0 +1,126 @@
+---
+name:  cvrIndex
+title: Content Validity Ratio (CVR)
+jrs: '1.1'
+
+items:
+    - name: notes
+      title: Notes
+      type: Html
+      visible: false
+
+    - name: scale
+      title: Scale-level results
+      type: Table
+      rows: 0
+      clearWith:
+        - raters
+        - label
+        - alpha
+      columns:
+        - name: measure
+          title: ''
+          type: text
+        - name: value
+          title: Value
+          type: number
+        - name: benchmark
+          title: Benchmark
+          type: text
+        - name: status
+          title: ''
+          type: text
+
+    - name: items
+      title: Item-level results
+      type: Table
+      rows: 0
+      clearWith:
+        - raters
+        - label
+        - alpha
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: agree
+          title: Essential
+          type: text
+        - name: value
+          title: CVR
+          type: number
+          format: zto
+        - name: decision
+          title: Decision
+          type: text
+
+    - name: interp
+      title: Interpretation
+      type: Html
+      visible: (showInterp)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: plotItems
+      title: CVR by item
+      type: Image
+      width: 600
+      height: 400
+      renderFun: .plotItems
+      visible: (plotItems)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: plotDonut
+      title: Items by decision
+      type: Image
+      width: 600
+      height: 360
+      renderFun: .plotDonut
+      visible: (plotDonut)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: plotRaters
+      title: Rater profile
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plotRaters
+      visible: (plotRaters)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: plotDist
+      title: Rating distribution
+      type: Image
+      width: 600
+      height: 400
+      renderFun: .plotDist
+      visible: (plotDist)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: report
+      title: Methods and Results text
+      type: Html
+      visible: (showReport)
+      clearWith:
+        - raters
+        - label
+        - alpha
+
+    - name: refs
+      title: References
+      type: Html
+...

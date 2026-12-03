@@ -1,0 +1,135 @@
+---
+name:  cviIndex
+title: Content Validity Index (CVI)
+jrs: '1.1'
+
+items:
+    - name: notes
+      title: Notes
+      type: Html
+      visible: false
+
+    - name: scale
+      title: Scale-level results
+      type: Table
+      rows: 0
+      clearWith:
+        - raters
+        - label
+        - cutoff
+      columns:
+        - name: measure
+          title: ''
+          type: text
+        - name: value
+          title: Value
+          type: number
+        - name: benchmark
+          title: Benchmark
+          type: text
+        - name: status
+          title: ''
+          type: text
+
+    - name: items
+      title: Item-level results
+      type: Table
+      rows: 0
+      clearWith:
+        - raters
+        - label
+        - cutoff
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: agree
+          title: Agree
+          type: text
+        - name: value
+          title: I-CVI
+          type: number
+          format: zto
+        - name: kappa
+          title: "κ*"
+          type: number
+        - name: kappaRating
+          title: "κ* rating"
+          type: text
+        - name: ua
+          title: UA
+          type: integer
+        - name: decision
+          title: Decision
+          type: text
+
+    - name: interp
+      title: Interpretation
+      type: Html
+      visible: (showInterp)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: plotItems
+      title: I-CVI by item
+      type: Image
+      width: 600
+      height: 400
+      renderFun: .plotItems
+      visible: (plotItems)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: plotDonut
+      title: Items by decision
+      type: Image
+      width: 600
+      height: 360
+      renderFun: .plotDonut
+      visible: (plotDonut)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: plotRaters
+      title: Rater profile
+      type: Image
+      width: 600
+      height: 380
+      renderFun: .plotRaters
+      visible: (plotRaters)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: plotDist
+      title: Rating distribution
+      type: Image
+      width: 600
+      height: 400
+      renderFun: .plotDist
+      visible: (plotDist)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: report
+      title: Methods and Results text
+      type: Html
+      visible: (showReport)
+      clearWith:
+        - raters
+        - label
+        - cutoff
+
+    - name: refs
+      title: References
+      type: Html
+...

@@ -1,0 +1,13 @@
+Package: cvijamovi
+Type: Package
+Title: Content Validity Index, Face Validity Index and Content Validity Ratio
+Version: 0.1.0
+Author: Ahmed Azeez
+Maintainer: Ahmed Azeez <ahmed.azeez1987@gmail.com>
+Description: Calculates the item- and scale-level Content Validity Index
+    (I-CVI, S-CVI/Ave, S-CVI/UA) with the modified kappa, the Face Validity
+    Index (I-FVI, S-FVI/Ave, S-FVI/UA) and Lawshe's Content Validity Ratio
+    with exact binomial critical values, with charts and reporting text.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: jmvcore (>= 2.0.0), R6, ggplot2

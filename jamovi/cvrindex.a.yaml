@@ -1,0 +1,73 @@
+---
+name:  cvrIndex
+title: Content Validity Ratio (CVR)
+menuGroup: Validity
+menuTitle: Content Validity Ratio (CVR)
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+      Lawshe's content validity ratio with exact binomial critical values (Ayre & Scally, 2014).
+
+options:
+    - name: data
+      type: Data
+
+    - name: raters
+      title: Experts (one column each)
+      type: Variables
+      suggested:
+        - ordinal
+        - continuous
+      permitted:
+        - numeric
+
+    - name: label
+      title: Item labels (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: alpha
+      title: Significance level (α)
+      type: Number
+      min: 0.001
+      max: 0.2
+      default: 0.05
+
+    - name: plotItems
+      title: CVR by item
+      type: Bool
+      default: true
+
+    - name: plotDonut
+      title: Items by decision (circle chart)
+      type: Bool
+      default: true
+
+    - name: plotRaters
+      title: Rater profile
+      type: Bool
+      default: false
+
+    - name: plotDist
+      title: Rating distribution
+      type: Bool
+      default: false
+
+    - name: showInterp
+      title: Interpretation
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Methods and Results text
+      type: Bool
+      default: true
+...

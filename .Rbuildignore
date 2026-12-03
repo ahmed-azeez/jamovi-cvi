@@ -1,0 +1,4 @@
+^build$
+^.*\.jmo$
+^README\.md$
+^templates$

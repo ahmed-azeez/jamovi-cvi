@@ -1,0 +1,5 @@
+build/
+*.jmo
+inst/
+.Rproj.user
+.Rhistory

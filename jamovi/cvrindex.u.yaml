@@ -1,0 +1,51 @@
+title: Content Validity Ratio (CVR)
+name: cvrIndex
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Experts (one column each)
+        children:
+          - type: VariablesListBox
+            name: raters
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Item labels (optional)
+        children:
+          - type: VariablesListBox
+            name: label
+            maxItemCount: 1
+            isTarget: true
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: alpha
+        format: number
+  - type: CollapseBox
+    label: Charts
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: CheckBox
+        name: plotItems
+      - type: CheckBox
+        name: plotDonut
+      - type: CheckBox
+        name: plotRaters
+      - type: CheckBox
+        name: plotDist
+  - type: CollapseBox
+    label: Text output
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: CheckBox
+        name: showInterp
+      - type: CheckBox
+        name: showReport

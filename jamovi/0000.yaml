@@ -1,0 +1,62 @@
+---
+title: Content and Face Validity (CVI, FVI, CVR)
+name: cvijamovi
+version: 0.1.0
+jms: '1.0'
+authors:
+  - Ahmed Azeez
+maintainer: Ahmed Azeez <ahmed.azeez1987@gmail.com>
+date: '2026-12-03'
+type: R
+description: >-
+  Content Validity Index (I-CVI, S-CVI/Ave, S-CVI/UA, modified kappa), Face
+  Validity Index (I-FVI, S-FVI/Ave, S-FVI/UA) and Lawshe's Content Validity
+  Ratio with exact critical values, with charts, interpretation and ready-to-use
+  reporting text. Methods follow Yusoff (2019), Polit et al. (2007), Lawshe
+  (1975) and Ayre & Scally (2014).
+analyses:
+  - title: Content Validity Index (CVI)
+    name: cviIndex
+    ns: cvijamovi
+    category: analyses
+    menuGroup: Validity
+    menuTitle: Content Validity Index (CVI)
+    description: >-
+      Item- and scale-level content validity index with modified kappa (Yusoff,
+      2019; Polit et al., 2007).
+  - title: Face Validity Index (FVI)
+    name: fviIndex
+    ns: cvijamovi
+    category: analyses
+    menuGroup: Validity
+    menuTitle: Face Validity Index (FVI)
+    description: Item- and scale-level face validity index (Yusoff, 2019).
+  - title: Content Validity Ratio (CVR)
+    name: cvrIndex
+    ns: cvijamovi
+    category: analyses
+    menuGroup: Validity
+    menuTitle: Content Validity Ratio (CVR)
+    description: >-
+      Lawshe's content validity ratio with exact binomial critical values (Ayre
+      & Scally, 2014).
+datasets:
+  - name: CVI example
+    path: cvi_example.csv
+    description: Relevance ratings of 12 items by 10 experts (Yusoff, 2019 worked example)
+    tags:
+      - CVI
+  - name: FVI example
+    path: fvi_example.csv
+    description: Clarity ratings of 12 items by 10 raters (Yusoff, 2019 worked example)
+    tags:
+      - FVI
+  - name: CVR example
+    path: cvr_example.csv
+    description: Necessity ratings of 12 items by 10 experts (illustrative)
+    tags:
+      - CVR
+usesNative: true
+minApp: 1.0.8
+
+...

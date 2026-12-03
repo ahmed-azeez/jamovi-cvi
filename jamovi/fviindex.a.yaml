@@ -1,0 +1,76 @@
+---
+name:  fviIndex
+title: Face Validity Index (FVI)
+menuGroup: Validity
+menuTitle: Face Validity Index (FVI)
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+      Item- and scale-level face validity index (Yusoff, 2019).
+
+options:
+    - name: data
+      type: Data
+
+    - name: raters
+      title: Raters (one column each)
+      type: Variables
+      suggested:
+        - ordinal
+        - continuous
+      permitted:
+        - numeric
+
+    - name: label
+      title: Item labels (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: cutoff
+      title: I-FVI cut-off
+      type: List
+      options:
+        - name: c083
+          title: '0.83'
+        - name: c080
+          title: '0.80'
+      default: c083
+
+    - name: plotItems
+      title: I-FVI by item
+      type: Bool
+      default: true
+
+    - name: plotDonut
+      title: Items by decision (circle chart)
+      type: Bool
+      default: true
+
+    - name: plotRaters
+      title: Rater profile
+      type: Bool
+      default: false
+
+    - name: plotDist
+      title: Rating distribution
+      type: Bool
+      default: false
+
+    - name: showInterp
+      title: Interpretation
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Methods and Results text
+      type: Bool
+      default: true
+...
