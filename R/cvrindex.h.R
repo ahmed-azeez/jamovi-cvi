@@ -38,7 +38,8 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ordinal",
                     "continuous"),
                 permitted=list(
-                    "numeric"))
+                    "numeric",
+                    "factor"))
             private$..label <- jmvcore::OptionVariable$new(
                 "label",
                 label,
@@ -65,7 +66,8 @@ cvrIndexOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ordinal",
                     "continuous"),
                 permitted=list(
-                    "numeric"))
+                    "numeric",
+                    "factor"))
             private$..alpha <- jmvcore::OptionNumber$new(
                 "alpha",
                 alpha,

@@ -22,6 +22,7 @@ options:
         - continuous
       permitted:
         - numeric
+        - factor
 
     - name: label
       title: Item labels (optional)
@@ -52,6 +53,7 @@ options:
         - continuous
       permitted:
         - numeric
+        - factor
 
     - name: cutoff
       title: I-FVI cut-off
