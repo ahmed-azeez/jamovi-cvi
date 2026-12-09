@@ -3,7 +3,7 @@ name:  cvrIndex
 title: Content Validity Ratio (CVR)
 menuGroup: Validity
 menuTitle: Content Validity Ratio (CVR)
-version: '1.0.0'
+version: '1.0.1'
 jas: '1.2'
 
 description:

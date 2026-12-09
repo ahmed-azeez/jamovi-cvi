@@ -8,7 +8,8 @@
         `year`=2019, 
         `title`="ABC of content validation and content validity index calculation", 
         `publisher`="Education in Medicine Journal", 
-        `volume`="11(2)", 
+        `volume`=11, 
+        `issue`=2, 
         `pages`="49\u201354", 
         `url`="https://doi.org/10.21315/eimj2019.11.2.6"), 
     `yusoffFvi`=list(
@@ -17,7 +18,8 @@
         `year`=2019, 
         `title`="ABC of response process validation and face validity index calculation", 
         `publisher`="Education in Medicine Journal", 
-        `volume`="11(3)", 
+        `volume`=11, 
+        `issue`=3, 
         `pages`="55\u201361", 
         `url`="https://doi.org/10.21315/eimj2019.11.3.6"), 
     `lynn`=list(
@@ -26,7 +28,8 @@
         `year`=1986, 
         `title`="Determination and quantification of content validity", 
         `publisher`="Nursing Research", 
-        `volume`="35(6)", 
+        `volume`=35, 
+        `issue`=6, 
         `pages`="382\u2013385", 
         `url`="https://doi.org/10.1097/00006199-198611000-00017"), 
     `davis`=list(
@@ -35,7 +38,8 @@
         `year`=1992, 
         `title`="Instrument review: Getting the most from a panel of experts", 
         `publisher`="Applied Nursing Research", 
-        `volume`="5(4)", 
+        `volume`=5, 
+        `issue`=4, 
         `pages`="194\u2013197", 
         `url`="https://doi.org/10.1016/S0897-1897(05)80008-4"), 
     `polit06`=list(
@@ -44,7 +48,8 @@
         `year`=2006, 
         `title`="The content validity index: Are you sure you know what's being reported? Critique and recommendations", 
         `publisher`="Research in Nursing & Health", 
-        `volume`="29(5)", 
+        `volume`=29, 
+        `issue`=5, 
         `pages`="489\u2013497", 
         `url`="https://doi.org/10.1002/nur.20147"), 
     `polit07`=list(
@@ -53,7 +58,8 @@
         `year`=2007, 
         `title`="Is the CVI an acceptable indicator of content validity? Appraisal and recommendations", 
         `publisher`="Research in Nursing & Health", 
-        `volume`="30(4)", 
+        `volume`=30, 
+        `issue`=4, 
         `pages`="459\u2013467", 
         `url`="https://doi.org/10.1002/nur.20199"), 
     `zaman`=list(
@@ -62,7 +68,8 @@
         `year`=2015, 
         `title`="Design and implementation content validity study: Development of an instrument for measuring patient-centered communication", 
         `publisher`="Journal of Caring Sciences", 
-        `volume`="4(2)", 
+        `volume`=4, 
+        `issue`=2, 
         `pages`="165\u2013178", 
         `url`="https://doi.org/10.15171/jcs.2015.017"), 
     `lawshe`=list(
@@ -71,7 +78,8 @@
         `year`=1975, 
         `title`="A quantitative approach to content validity", 
         `publisher`="Personnel Psychology", 
-        `volume`="28(4)", 
+        `volume`=28, 
+        `issue`=4, 
         `pages`="563\u2013575", 
         `url`="https://doi.org/10.1111/j.1744-6570.1975.tb01393.x"), 
     `ayre`=list(
@@ -80,7 +88,8 @@
         `year`=2014, 
         `title`="Critical values for Lawshe's content validity ratio: Revisiting the original methods of calculation", 
         `publisher`="Measurement and Evaluation in Counseling and Development", 
-        `volume`="47(1)", 
+        `volume`=47, 
+        `issue`=1, 
         `pages`="79\u201386", 
         `url`="https://doi.org/10.1177/0748175613513808"), 
     `wilson`=list(
@@ -89,7 +98,8 @@
         `year`=1927, 
         `title`="Probable inference, the law of succession, and statistical inference", 
         `publisher`="Journal of the American Statistical Association", 
-        `volume`="22(158)", 
+        `volume`=22, 
+        `issue`=158, 
         `pages`="209\u2013212", 
         `url`="https://doi.org/10.1080/01621459.1927.10502953"), 
     `aiken`=list(
@@ -98,7 +108,8 @@
         `year`=1985, 
         `title`="Three coefficients for analyzing the reliability and validity of ratings", 
         `publisher`="Educational and Psychological Measurement", 
-        `volume`="45(1)", 
+        `volume`=45, 
+        `issue`=1, 
         `pages`="131\u2013142", 
         `url`="https://doi.org/10.1177/0013164485451012"), 
     `penfield`=list(
@@ -107,7 +118,8 @@
         `year`=2004, 
         `title`="Applying a score confidence interval to Aiken's item content-relevance index", 
         `publisher`="Measurement in Physical Education and Exercise Science", 
-        `volume`="8(4)", 
+        `volume`=8, 
+        `issue`=4, 
         `pages`="213\u2013225", 
         `url`="https://doi.org/10.1207/s15327841mpee0804_3"), 
     `gwet`=list(
@@ -116,7 +128,8 @@
         `year`=2008, 
         `title`="Computing inter-rater reliability and its variance in the presence of high agreement", 
         `publisher`="British Journal of Mathematical and Statistical Psychology", 
-        `volume`="61(1)", 
+        `volume`=61, 
+        `issue`=1, 
         `pages`="29\u201348", 
         `url`="https://doi.org/10.1348/000711006X126600"), 
     `landis`=list(
@@ -125,7 +138,8 @@
         `year`=1977, 
         `title`="The measurement of observer agreement for categorical data", 
         `publisher`="Biometrics", 
-        `volume`="33(1)", 
+        `volume`=33, 
+        `issue`=1, 
         `pages`="159\u2013174", 
         `url`="https://doi.org/10.2307/2529310"), 
     `cvijamovi`=list(

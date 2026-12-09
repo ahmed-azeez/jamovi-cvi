@@ -400,6 +400,11 @@
   x <- image$state
   if (is.null(x)) return(FALSE)
   blank <- ggplot2::element_blank()
+  # Take only the visual style (fonts, background, grid) from jamovi's theme.
+  # Its colour scales are dropped so the decision colours (retain / revise /
+  # eliminate) and the rating colours always keep their meaning.
+  parts <- if (inherits(ggtheme, "theme")) list(ggtheme) else as.list(ggtheme)
+  ggtheme <- Filter(function(e) inherits(e, "theme"), parts)
   g <- switch(image$name,
     plotItems = .plot_items(x) + ggtheme +
       ggplot2::theme(legend.position = "top", legend.justification = "left", legend.title = blank,
@@ -414,11 +419,18 @@
       ggplot2::theme(legend.position = "top", legend.justification = "left", legend.title = blank,
                      panel.grid.major.y = blank, panel.grid.minor = blank),
     plotDonut = .plot_donut(x) + ggtheme +
-      ggplot2::theme(axis.title = blank, axis.text = blank, axis.ticks = blank, axis.line = blank,
+      ggplot2::theme(axis.title = blank, axis.title.x = blank, axis.title.y = blank,
+                     axis.text = blank, axis.text.x = blank, axis.text.y = blank,
+                     axis.ticks = blank, axis.ticks.x = blank, axis.ticks.y = blank,
+                     axis.line = blank, axis.line.x = blank, axis.line.y = blank,
                      panel.grid = blank, panel.border = blank, panel.background = blank,
                      legend.position = "left", legend.title = blank,
                      legend.box.spacing = ggplot2::unit(70, "pt"), plot.margin = ggplot2::margin(10, 80, 10, 10)))
   g <- g + ggplot2::labs(title = NULL) + ggplot2::theme(plot.title.position = "plot")
+  # Wrap long subtitles so they never run off the edge of the image.
+  st <- g$labels$subtitle
+  if (is.character(st) && length(st) == 1)
+    g$labels$subtitle <- paste(strwrap(st, width = max(40, floor(image$width / 8.5))), collapse = "\n")
   print(g)
   TRUE
 }
