@@ -1,4 +1,4 @@
-# cvi — Content and Face Validity for jamovi
+# cvijamovi — Content and Face Validity for jamovi
 
 A [jamovi](https://www.jamovi.org) module that adds a **Validity** menu with three analyses used when developing questionnaires and scales:
 
@@ -8,7 +8,7 @@ A [jamovi](https://www.jamovi.org) module that adds a **Validity** menu with thr
 | **Face Validity Index (FVI)** | I-FVI, S-FVI/Ave, S-FVI/UA, item decisions |
 | **Content Validity Ratio (CVR)** | Lawshe's CVR per item, exact critical value, mean CVR, Lawshe's CVI |
 
-**Optional extras** (tick boxes under *Additional statistics*, or optional variable boxes):
+**Optional extras** (tick boxes under *Additional Statistics*, or the optional *Subscale / Domain* and *Round 2 Raters* boxes):
 
 | Option | What it adds |
 |---|---|
@@ -23,21 +23,15 @@ Each analysis also shows a plain-language interpretation, four charts (item bars
 
 ## Install
 
-**From the jamovi library (recommended, once published):** in jamovi click **Modules (+) → jamovi library → Available**, search for *cvi* and click **Install**.
+**From the jamovi library (recommended, once published):** in jamovi click **Modules (+) → jamovi library → Available**, search for *Content and Face Validity* (cvijamovi) and click **Install**.
 
-**Sideload (before publication):** download the `.jmo` file for your setup, then in jamovi go to **Modules (+) → jamovi library → Sideload** and choose the file.
-
-| Setup | File |
-|---|---|
-| Windows 64-bit, jamovi with R 4.5.0 | [cvijamovi_0.2.0_windows-x64_jamovi-R4.5.0.jmo](https://github.com/ahmed-azeez/jamovi-cvi/raw/main/sideload/cvijamovi_0.2.0_windows-x64_jamovi-R4.5.0.jmo) |
-
-A `.jmo` works only on the jamovi setup it was built for. If jamovi says the module "needs to be updated", your jamovi uses a different R version: install from the jamovi library instead (or open an issue).
+**Before publication in the library:** download the `.jmo` file for your system from the [Releases](https://github.com/ahmed-azeez/jamovi-cvi/releases) page (if available), then in jamovi go to **Modules (+) → jamovi library → Sideload** and choose the file. A `.jmo` works only on the jamovi setup it was built for.
 
 ## Use
 
 1. Arrange your data with **one row per item and one column per rater** (download a template below).
 2. **Analyses → Validity →** CVI, FVI or CVR.
-3. Move the rater columns into **Experts** (or **Raters**) and, optionally, the item-name column into **Item labels**.
+3. Move the rater columns into **Experts** (or **Raters**) and, optionally, the item-name column into **Item Labels**.
 
 | Index | Scale | Counted as agreement |
 |---|---|---|
@@ -48,6 +42,10 @@ A `.jmo` works only on the jamovi setup it was built for. If jamovi says the mod
 Example data: **☰ → Open → Data Library → cvijamovi**.
 
 Excel templates: [CVI](templates/CVI_template.xlsx) · [FVI](templates/FVI_template.xlsx) · [CVR](templates/CVR_template.xlsx)
+
+## Testing
+
+The `tests/` folder reproduces the worked example of Yusoff (2019), the critical values of Ayre & Scally (2014), Wilson intervals (against `prop.test`), Aiken's exact p-values (by full enumeration) and Gwet's AC1/AC2 (against the irrCAC package).
 
 ## Methods
 

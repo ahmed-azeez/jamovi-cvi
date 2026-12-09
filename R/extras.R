@@ -53,14 +53,18 @@
 }
 
 # Percentile bootstrap over items for any statistic f(matrix) (fixed seed: reproducible)
-.boot_items <- function(m, f, level = 0.95, B = 2000, seed = 20261203) {
+.boot_items <- function(m, f, level = 0.95, B = 2000, seed = 20261203, checkpoint = NULL) {
   if (exists(".Random.seed", envir = globalenv())) {
     old <- get(".Random.seed", envir = globalenv())
     on.exit(assign(".Random.seed", old, envir = globalenv()))
   }
   set.seed(seed)
   K <- nrow(m)
-  est <- vapply(seq_len(B), function(b) f(m[sample.int(K, K, replace = TRUE), , drop = FALSE]), numeric(1))
+  est <- numeric(B)
+  for (b in seq_len(B)) {
+    est[b] <- f(m[sample.int(K, K, replace = TRUE), , drop = FALSE])
+    if (!is.null(checkpoint) && b %% 250 == 0) checkpoint()   # lets jamovi abandon a long run
+  }
   a <- (1 - level) / 2
   stats::quantile(est, c(a, 1 - a), names = FALSE, na.rm = TRUE)
 }

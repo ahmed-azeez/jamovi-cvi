@@ -9,27 +9,27 @@ children:
     stretchFactor: 1
     children:
       - type: TargetLayoutBox
-        label: Experts (one column each)
+        label: Experts
         children:
           - type: VariablesListBox
             name: raters
             isTarget: true
       - type: TargetLayoutBox
-        label: Item labels (optional)
+        label: Item Labels
         children:
           - type: VariablesListBox
             name: label
             maxItemCount: 1
             isTarget: true
       - type: TargetLayoutBox
-        label: Subscale / domain (optional)
+        label: Subscale / Domain
         children:
           - type: VariablesListBox
             name: subscale
             maxItemCount: 1
             isTarget: true
       - type: TargetLayoutBox
-        label: Round 2 raters (optional)
+        label: Round 2 Raters
         children:
           - type: VariablesListBox
             name: round2
@@ -40,7 +40,7 @@ children:
       - type: ComboBox
         name: cutoff
   - type: CollapseBox
-    label: Additional statistics
+    label: Additional Statistics
     collapsed: true
     stretchFactor: 1
     children:
@@ -80,7 +80,7 @@ children:
       - type: CheckBox
         name: plotDist
   - type: CollapseBox
-    label: Text output
+    label: Text Output
     collapsed: false
     stretchFactor: 1
     children:

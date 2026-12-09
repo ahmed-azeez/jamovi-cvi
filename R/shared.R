@@ -262,7 +262,7 @@ report <- function(x, print = TRUE) {
   fl <- if (length(flag)) paste0(" The following ", if (length(flag) > 1) "items fell" else "item fell",
                                  " below the criterion and ", if (length(flag) > 1) "were" else "was",
                                  " [revised/removed]: ", paste(flag, collapse = ", "), ".") else ""
-  pkg <- "the cvi module for jamovi (Azeez, 2026)"
+  pkg <- "the cvijamovi module for jamovi (Azeez, 2026)"
   rng <- function(v) paste0(.f2(min(v)), " to ", .f2(max(v)))
   txt <- switch(x$type,
     cvi = c(

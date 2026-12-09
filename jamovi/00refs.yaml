@@ -1,0 +1,151 @@
+---
+name: cvijamovi
+refs:
+    yusoffCvi:
+        type: 'article'
+        author: Yusoff, M. S. B.
+        year: 2019
+        title: ABC of content validation and content validity index calculation
+        publisher: Education in Medicine Journal
+        volume: '11(2)'
+        pages: 49–54
+        url: https://doi.org/10.21315/eimj2019.11.2.6
+
+    yusoffFvi:
+        type: 'article'
+        author: Yusoff, M. S. B.
+        year: 2019
+        title: ABC of response process validation and face validity index calculation
+        publisher: Education in Medicine Journal
+        volume: '11(3)'
+        pages: 55–61
+        url: https://doi.org/10.21315/eimj2019.11.3.6
+
+    lynn:
+        type: 'article'
+        author: Lynn, M. R.
+        year: 1986
+        title: Determination and quantification of content validity
+        publisher: Nursing Research
+        volume: '35(6)'
+        pages: 382–385
+        url: https://doi.org/10.1097/00006199-198611000-00017
+
+    davis:
+        type: 'article'
+        author: Davis, L. L.
+        year: 1992
+        title: 'Instrument review: Getting the most from a panel of experts'
+        publisher: Applied Nursing Research
+        volume: '5(4)'
+        pages: 194–197
+        url: https://doi.org/10.1016/S0897-1897(05)80008-4
+
+    polit06:
+        type: 'article'
+        author: Polit, D. F., & Beck, C. T.
+        year: 2006
+        title: "The content validity index: Are you sure you know what's being reported? Critique and recommendations"
+        publisher: Research in Nursing & Health
+        volume: '29(5)'
+        pages: 489–497
+        url: https://doi.org/10.1002/nur.20147
+
+    polit07:
+        type: 'article'
+        author: Polit, D. F., Beck, C. T., & Owen, S. V.
+        year: 2007
+        title: 'Is the CVI an acceptable indicator of content validity? Appraisal and recommendations'
+        publisher: Research in Nursing & Health
+        volume: '30(4)'
+        pages: 459–467
+        url: https://doi.org/10.1002/nur.20199
+
+    zaman:
+        type: 'article'
+        author: Zamanzadeh, V., Ghahramanian, A., Rassouli, M., Abbaszadeh, A., Alavi-Majd, H., & Nikanfar, A. R.
+        year: 2015
+        title: 'Design and implementation content validity study: Development of an instrument for measuring patient-centered communication'
+        publisher: Journal of Caring Sciences
+        volume: '4(2)'
+        pages: 165–178
+        url: https://doi.org/10.15171/jcs.2015.017
+
+    lawshe:
+        type: 'article'
+        author: Lawshe, C. H.
+        year: 1975
+        title: A quantitative approach to content validity
+        publisher: Personnel Psychology
+        volume: '28(4)'
+        pages: 563–575
+        url: https://doi.org/10.1111/j.1744-6570.1975.tb01393.x
+
+    ayre:
+        type: 'article'
+        author: Ayre, C., & Scally, A. J.
+        year: 2014
+        title: "Critical values for Lawshe's content validity ratio: Revisiting the original methods of calculation"
+        publisher: Measurement and Evaluation in Counseling and Development
+        volume: '47(1)'
+        pages: 79–86
+        url: https://doi.org/10.1177/0748175613513808
+
+    wilson:
+        type: 'article'
+        author: Wilson, E. B.
+        year: 1927
+        title: Probable inference, the law of succession, and statistical inference
+        publisher: Journal of the American Statistical Association
+        volume: '22(158)'
+        pages: 209–212
+        url: https://doi.org/10.1080/01621459.1927.10502953
+
+    aiken:
+        type: 'article'
+        author: Aiken, L. R.
+        year: 1985
+        title: Three coefficients for analyzing the reliability and validity of ratings
+        publisher: Educational and Psychological Measurement
+        volume: '45(1)'
+        pages: 131–142
+        url: https://doi.org/10.1177/0013164485451012
+
+    penfield:
+        type: 'article'
+        author: Penfield, R. D., & Giacobbi, P. R.
+        year: 2004
+        title: "Applying a score confidence interval to Aiken's item content-relevance index"
+        publisher: Measurement in Physical Education and Exercise Science
+        volume: '8(4)'
+        pages: 213–225
+        url: https://doi.org/10.1207/s15327841mpee0804_3
+
+    gwet:
+        type: 'article'
+        author: Gwet, K. L.
+        year: 2008
+        title: Computing inter-rater reliability and its variance in the presence of high agreement
+        publisher: British Journal of Mathematical and Statistical Psychology
+        volume: '61(1)'
+        pages: 29–48
+        url: https://doi.org/10.1348/000711006X126600
+
+    landis:
+        type: 'article'
+        author: Landis, J. R., & Koch, G. G.
+        year: 1977
+        title: The measurement of observer agreement for categorical data
+        publisher: Biometrics
+        volume: '33(1)'
+        pages: 159–174
+        url: https://doi.org/10.2307/2529310
+
+    cvijamovi:
+        type: 'software'
+        author: Azeez, A.
+        year: 2026
+        title: 'cvijamovi: Content and Face Validity (CVI, FVI, CVR)'
+        publisher: '[jamovi module]. Retrieved from https://github.com/ahmed-azeez/jamovi-cvi'
+        url: https://github.com/ahmed-azeez/jamovi-cvi
+...

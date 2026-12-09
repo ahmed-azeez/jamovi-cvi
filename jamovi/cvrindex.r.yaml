@@ -2,15 +2,19 @@
 name:  cvrIndex
 title: Content Validity Ratio (CVR)
 jrs: '1.1'
+refs:
+    - lawshe
+    - ayre
+    - cvijamovi
 
 items:
     - name: notes
-      title: Notes
+      title: How to Use
       type: Html
       visible: false
 
     - name: scale
-      title: Scale-level results
+      title: Scale-Level Results
       type: Table
       rows: 0
       clearWith:
@@ -41,12 +45,13 @@ items:
         - name: benchmark
           title: Benchmark
           type: text
+          visible: false
         - name: status
           title: ''
           type: text
 
     - name: items
-      title: Item-level results
+      title: Item-Level Results
       type: Table
       rows: 0
       clearWith:
@@ -73,41 +78,43 @@ items:
           type: number
           superTitle: 95% CI
           visible: (ci)
+          refs: wilson
         - name: upper
           title: Upper
           type: number
           superTitle: 95% CI
           visible: (ci)
+          refs: wilson
         - name: decision
           title: Decision
           type: text
         - name: aikV
-          title: V
+          title: Aiken's V
           type: number
-          superTitle: Aiken's V
           visible: (aiken)
+          refs: [aiken, penfield]
         - name: aikLower
           title: Lower
           type: number
-          superTitle: Aiken's V
+          superTitle: 95% CI for V
           visible: (aiken)
         - name: aikUpper
           title: Upper
           type: number
-          superTitle: Aiken's V
+          superTitle: 95% CI for V
           visible: (aiken)
         - name: aikP
-          title: p
+          title: p (V)
           type: number
           format: zto,pvalue
-          superTitle: Aiken's V
           visible: (aiken)
 
     - name: agreement
-      title: Panel agreement
+      title: Panel Agreement
       type: Table
       rows: 0
       visible: (gwet)
+      refs: [gwet, landis]
       clearWith:
         - raters
         - label
@@ -138,7 +145,7 @@ items:
           type: text
 
     - name: subscales
-      title: Results by subscale
+      title: Results by Subscale
       type: Table
       rows: 0
       visible: (subscale)
@@ -205,10 +212,11 @@ items:
           superTitle: Decision
 
     - name: planning
-      title: Panel-size planning
+      title: Panel-Size Planning
       type: Table
       rows: 0
       visible: (plan)
+      refs: wilson
       clearWith:
         - planP
         - planHW
@@ -219,8 +227,11 @@ items:
           title: ''
           type: text
         - name: value
-          title: ''
-          type: text
+          title: Value
+          type: number
+        - name: n
+          title: Raters
+          type: integer
 
     - name: interp
       title: Interpretation
@@ -238,7 +249,7 @@ items:
         - gwet
 
     - name: plotItems
-      title: CVR by item
+      title: CVR by Item
       type: Image
       width: 600
       height: 400
@@ -254,7 +265,7 @@ items:
         - ciWidth
 
     - name: plotDonut
-      title: Items by decision
+      title: Items by Decision
       type: Image
       width: 600
       height: 360
@@ -270,7 +281,7 @@ items:
         - ciWidth
 
     - name: plotRaters
-      title: Rater profile
+      title: Rater Profile
       type: Image
       width: 600
       height: 380
@@ -286,7 +297,7 @@ items:
         - ciWidth
 
     - name: plotDist
-      title: Rating distribution
+      title: Rating Distribution
       type: Image
       width: 600
       height: 400
@@ -302,7 +313,7 @@ items:
         - ciWidth
 
     - name: report
-      title: Methods and Results text
+      title: Methods and Results Text
       type: Html
       visible: (showReport)
       clearWith:
@@ -315,8 +326,4 @@ items:
         - ciWidth
         - aiken
         - gwet
-
-    - name: refs
-      title: References
-      type: Html
 ...

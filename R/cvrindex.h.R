@@ -208,24 +208,27 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         plotDonut = function() private$.items[["plotDonut"]],
         plotRaters = function() private$.items[["plotRaters"]],
         plotDist = function() private$.items[["plotDist"]],
-        report = function() private$.items[["report"]],
-        refs = function() private$.items[["refs"]]),
+        report = function() private$.items[["report"]]),
     private = list(),
     public=list(
         initialize=function(options) {
             super$initialize(
                 options=options,
                 name="",
-                title="Content Validity Ratio (CVR)")
+                title="Content Validity Ratio (CVR)",
+                refs=list(
+                    "lawshe",
+                    "ayre",
+                    "cvijamovi"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="notes",
-                title="Notes",
+                title="How to Use",
                 visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="scale",
-                title="Scale-level results",
+                title="Scale-Level Results",
                 rows=0,
                 clearWith=list(
                     "raters",
@@ -259,7 +262,8 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="benchmark", 
                         `title`="Benchmark", 
-                        `type`="text"),
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="status", 
                         `title`="", 
@@ -267,7 +271,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="items",
-                title="Item-level results",
+                title="Item-Level Results",
                 rows=0,
                 clearWith=list(
                     "raters",
@@ -296,48 +300,54 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Lower", 
                         `type`="number", 
                         `superTitle`="95% CI", 
-                        `visible`="(ci)"),
+                        `visible`="(ci)", 
+                        `refs`="wilson"),
                     list(
                         `name`="upper", 
                         `title`="Upper", 
                         `type`="number", 
                         `superTitle`="95% CI", 
-                        `visible`="(ci)"),
+                        `visible`="(ci)", 
+                        `refs`="wilson"),
                     list(
                         `name`="decision", 
                         `title`="Decision", 
                         `type`="text"),
                     list(
                         `name`="aikV", 
-                        `title`="V", 
+                        `title`="Aiken's V", 
                         `type`="number", 
-                        `superTitle`="Aiken's V", 
-                        `visible`="(aiken)"),
+                        `visible`="(aiken)", 
+                        `refs`=list(
+                            "aiken",
+                            "penfield")),
                     list(
                         `name`="aikLower", 
                         `title`="Lower", 
                         `type`="number", 
-                        `superTitle`="Aiken's V", 
+                        `superTitle`="95% CI for V", 
                         `visible`="(aiken)"),
                     list(
                         `name`="aikUpper", 
                         `title`="Upper", 
                         `type`="number", 
-                        `superTitle`="Aiken's V", 
+                        `superTitle`="95% CI for V", 
                         `visible`="(aiken)"),
                     list(
                         `name`="aikP", 
-                        `title`="p", 
+                        `title`="p (V)", 
                         `type`="number", 
                         `format`="zto,pvalue", 
-                        `superTitle`="Aiken's V", 
                         `visible`="(aiken)"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="agreement",
-                title="Panel agreement",
+                title="Panel Agreement",
                 rows=0,
                 visible="(gwet)",
+                refs=list(
+                    "gwet",
+                    "landis"),
                 clearWith=list(
                     "raters",
                     "label",
@@ -374,7 +384,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="subscales",
-                title="Results by subscale",
+                title="Results by Subscale",
                 rows=0,
                 visible="(subscale)",
                 clearWith=list(
@@ -452,9 +462,10 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="planning",
-                title="Panel-size planning",
+                title="Panel-Size Planning",
                 rows=0,
                 visible="(plan)",
+                refs="wilson",
                 clearWith=list(
                     "planP",
                     "planHW",
@@ -467,8 +478,12 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="value", 
-                        `title`="", 
-                        `type`="text"))))
+                        `title`="Value", 
+                        `type`="number"),
+                    list(
+                        `name`="n", 
+                        `title`="Raters", 
+                        `type`="integer"))))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interp",
@@ -487,7 +502,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotItems",
-                title="CVR by item",
+                title="CVR by Item",
                 width=600,
                 height=400,
                 renderFun=".plotItems",
@@ -503,7 +518,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotDonut",
-                title="Items by decision",
+                title="Items by Decision",
                 width=600,
                 height=360,
                 renderFun=".plotDonut",
@@ -519,7 +534,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotRaters",
-                title="Rater profile",
+                title="Rater Profile",
                 width=600,
                 height=380,
                 renderFun=".plotRaters",
@@ -535,7 +550,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="plotDist",
-                title="Rating distribution",
+                title="Rating Distribution",
                 width=600,
                 height=400,
                 renderFun=".plotDist",
@@ -551,7 +566,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="report",
-                title="Methods and Results text",
+                title="Methods and Results Text",
                 visible="(showReport)",
                 clearWith=list(
                     "raters",
@@ -562,11 +577,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ci",
                     "ciWidth",
                     "aiken",
-                    "gwet")))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="refs",
-                title="References"))}))
+                    "gwet")))}))
 
 cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "cvrIndexBase",
@@ -576,7 +587,7 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "cvijamovi",
                 name = "cvrIndex",
-                version = c(0,2,0),
+                version = c(1,0,0),
                 options = options,
                 results = cvrIndexResults$new(options=options),
                 data = data,
@@ -627,7 +638,6 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$plotRaters} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$plotDist} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$refs} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
