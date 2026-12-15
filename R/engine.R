@@ -113,7 +113,8 @@
     pl$addRow("nw", list(measure = "Raters needed (Wilson score interval)"))
     pl$addRow("nn", list(measure = "Raters needed (normal approximation)"))
     pl$addRow("cur", list(measure = paste0("Half-width with your current panel (N = ", length(opts$raters), ")")))
-    if (type == "cvr") pl$addRow("cvr5", list(measure = "Minimum panel for any item to reach significance (\u03b1 = 0.05)"))
+    if (type == "cvr") pl$addRow("cvr5", list(measure = paste0("Minimum panel for any item to reach significance (\u03b1 = ",
+                                                               format(self$options$alpha), ")")))
     pl$setNote("pl", "Panel size needed to estimate an item-level proportion with the chosen precision. Conventional panels of 6\u201310 experts give wide intervals; this is why item decisions should combine the index with the panel's qualitative comments.")
   }
 }
@@ -300,7 +301,7 @@
   pl$setRow(rowKey = "nw", values = list(n = as.integer(pn[["wilson"]])))
   pl$setRow(rowKey = "nn", values = list(n = as.integer(pn[["wald"]])))
   pl$setRow(rowKey = "cur", values = list(value = curhw))
-  if (type == "cvr") pl$setRow(rowKey = "cvr5", values = list(n = 5L))
+  if (type == "cvr") pl$setRow(rowKey = "cvr5", values = list(n = .vi_min_panel(opts$alpha)))
 }
 
 # ---- interpretation and reporting text --------------------------------------
@@ -352,6 +353,12 @@
                              "<p>Edit to fit your study; complete the text in [square brackets].</p>"))
 }
 
+# Smallest panel in which unanimous agreement reaches significance at alpha.
+.vi_min_panel <- function(alpha) {
+  for (N in 1:200) if (!is.na(cvr_critical(N, alpha)$ne_critical)) return(as.integer(N))
+  NA_integer_
+}
+
 # ---- .run() ------------------------------------------------------------------
 
 .vi_run <- function(self, type, checkpoint = NULL) {
@@ -362,6 +369,11 @@
     R$notes$setContent(.vi_welcome(type))
     return(invisible())
   }
+
+  if (type != "cvr" && length(opts$raters) < 2)        # an index needs at least two raters
+    jmvcore::reject(paste0("At least 2 ", if (type == "cvi") "experts" else "raters",
+                           " are needed (", if (type == "cvi") "6-10 experts" else "at least 10 raters",
+                           " are recommended)."), code = "")
 
   d <- .vi_read(self, type)
   x <- .vi_engine(type, opts, d$m, d$labels)

@@ -468,6 +468,7 @@ cvrIndexResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs="wilson",
                 clearWith=list(
                     "planP",
+                    "alpha",
                     "planHW",
                     "ciWidth",
                     "raters"),
@@ -587,7 +588,7 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "cvijamovi",
                 name = "cvrIndex",
-                version = c(1,0,1),
+                version = c(1,0,2),
                 options = options,
                 results = cvrIndexResults$new(options=options),
                 data = data,

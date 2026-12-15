@@ -619,7 +619,7 @@ cviIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "cvijamovi",
                 name = "cviIndex",
-                version = c(1,0,1),
+                version = c(1,0,2),
                 options = options,
                 results = cviIndexResults$new(options=options),
                 data = data,

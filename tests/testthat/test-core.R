@@ -99,3 +99,14 @@ test_that("the analyses run end to end with every option", {
   bad <- d; bad$E1[1] <- 7
   expect_error(cviIndex(data = bad, raters = paste0("E", 1:10)), "whole numbers from 1 to 4")
 })
+
+test_that("CVI and FVI reject a single rater", {
+  d <- data.frame(E1 = c(4, 3, 2, 1))
+  expect_error(cviIndex(data = d, raters = "E1"), "At least 2")
+  expect_error(fviIndex(data = d, raters = "E1"), "At least 2")
+})
+
+test_that("minimum CVR panel follows alpha", {
+  expect_equal(.vi_min_panel(0.05), 5L)
+  expect_equal(.vi_min_panel(0.01), 7L)
+})

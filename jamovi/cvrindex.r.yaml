@@ -219,6 +219,7 @@ items:
       refs: wilson
       clearWith:
         - planP
+        - alpha
         - planHW
         - ciWidth
         - raters
