@@ -110,3 +110,17 @@ test_that("minimum CVR panel follows alpha", {
   expect_equal(.vi_min_panel(0.05), 5L)
   expect_equal(.vi_min_panel(0.01), 7L)
 })
+
+test_that("CVI and FVI reject a single rater in round 2", {
+  d <- data.frame(E1 = c(4, 3, 4, 4), E2 = c(4, 4, 3, 4), F1 = c(4, 4, 4, 3))
+  expect_error(cviIndex(data = d, raters = c("E1", "E2"), round2 = "F1"), "Round 2 needs at least 2")
+  expect_error(fviIndex(data = d, raters = c("E1", "E2"), round2 = "F1"), "Round 2 needs at least 2")
+})
+
+test_that("CVR Aiken's V text follows alpha", {
+  set.seed(2); d <- as.data.frame(matrix(sample(c(1, 2, 3), 60, TRUE, prob = c(.1, .2, .7)), 10))
+  r <- cvrIndex(data = d, raters = names(d), alpha = 0.01, aiken = TRUE)
+  txt <- paste(r$interp$content, r$report$content)
+  expect_true(grepl("0.01", txt, fixed = TRUE))
+  expect_false(grepl("0.05", txt, fixed = TRUE))
+})

@@ -310,14 +310,15 @@
   s <- x$summary; K <- x$K; L <- .labels(type)
   ciTitle <- .vi_ci_title(opts)
   labels <- x$items$Item
+  a <- if (type == "cvr") opts$alpha else 0.05     # significance level for Aiken's V text
   extra <- character(0)
   if (opts$ci) extra <- c(extra, paste0(ciTitle, " for ", if (type == "cvr") "mean CVR" else L$AVE, ": ",
     .f2(ex$scaleCI[1]), " to ", .f2(ex$scaleCI[2]),
     ". Item intervals are wide with small panels; items whose lower limit falls below the cut-off deserve a closer look."))
   if (opts$aiken) {
-    ns <- labels[ex$aik$p >= 0.05]
+    ns <- labels[ex$aik$p >= a]
     extra <- c(extra, paste0("Aiken's V ranged from ", .f2(min(ex$aik$V)), " to ", .f2(max(ex$aik$V)), "; ",
-                             if (length(ns)) paste0("not significant at 0.05: ", .list_items(ns), ".") else "all items significant at 0.05."))
+                             if (length(ns)) paste0("not significant at ", format(a), ": ", .list_items(ns), ".") else paste0("all items significant at ", format(a), ".")))
   }
   if (opts$gwet) extra <- c(extra, paste0("Panel agreement: Gwet's AC1 = ", .f2(ex$agr$ac1), " (", tolower(.landis(ex$agr$ac1)),
                                           "), AC2 = ", .f2(ex$agr$ac2), " (", tolower(.landis(ex$agr$ac2)), ")."))
@@ -334,7 +335,7 @@
   if (opts$aiken) {
     mAdd <- c(mAdd, "Aiken's V was calculated for each item (Aiken, 1985), with score confidence intervals (Penfield & Giacobbi, 2004) and exact right-tailed p-values.")
     rAdd <- c(rAdd, paste0("Aiken's V ranged from ", .f2(min(ex$aik$V)), " to ", .f2(max(ex$aik$V)), ", and ",
-                           sum(ex$aik$p < 0.05), " of ", K, " items were significant at p < 0.05."))
+                           sum(ex$aik$p < a), " of ", K, " items were significant at p < ", format(a), "."))
   }
   if (opts$gwet) {
     mAdd <- c(mAdd, "Overall chance-corrected agreement among raters was summarised with Gwet's AC1 (dichotomised ratings) and AC2 (quadratic weights) (Gwet, 2008).")
@@ -372,20 +373,34 @@
 
   if (type != "cvr" && length(opts$raters) < 2)        # an index needs at least two raters
     jmvcore::reject(paste0("At least 2 ", if (type == "cvi") "experts" else "raters",
-                           " are needed (", if (type == "cvi") "6-10 experts" else "at least 10 raters",
+                           " are needed (", if (type == "cvi") "6\u201310 experts" else "at least 10 raters",
                            " are recommended)."), code = "")
+  if (type != "cvr" && length(opts$round2) == 1)       # ... in round 2 as well
+    jmvcore::reject("Round 2 needs at least 2 raters as well.", code = "")
 
   d <- .vi_read(self, type)
   x <- .vi_engine(type, opts, d$m, d$labels)
   N <- x$N
 
-  # small-panel warnings as a jamovi Notice
-  note <- NULL
-  if (type == "cvi" && N < 6) note <- "Fewer than 6 experts: with 3\u20135 experts every item needs I-CVI = 1.00. Yusoff (2019) recommends 6\u201310 experts."
-  if (type == "fvi" && N < 10) note <- "Fewer than 10 raters: Yusoff (2019) recommends at least 10 raters from the target population."
-  if (type == "cvr" && is.na(x$critical$ne_critical)) note <- "With fewer than 5 experts no item can reach significance, even with unanimous agreement."
+  # small-panel warnings as a jamovi Notice (round 1, and round 2 when used)
+  .small_note <- function(N, alpha) {
+    if (type == "cvi" && N < 6) return("Fewer than 6 experts: with 3\u20135 experts every item needs I-CVI = 1.00. Yusoff (2019) recommends 6\u201310 experts.")
+    if (type == "fvi" && N < 10) return("Fewer than 10 raters: Yusoff (2019) recommends at least 10 raters from the target population.")
+    if (type == "cvr" && is.na(cvr_critical(N, alpha)$ne_critical))
+      return(paste0("With fewer than ", .vi_min_panel(alpha), " experts no item can reach significance, even with unanimous agreement."))
+    NULL
+  }
+  alpha <- if (type == "cvr") opts$alpha else 0.05
+  note <- .small_note(N, alpha)
   if (!is.null(note))
     R$insert(1, jmvcore::Notice$new(opts, name = ".smallPanel", type = jmvcore::NoticeType$WARNING, content = note))
+  N2 <- length(opts$round2)
+  if (N2 > 0) {
+    note2 <- .small_note(N2, alpha)
+    if (!is.null(note2))
+      R$insert(1, jmvcore::Notice$new(opts, name = ".smallPanel2", type = jmvcore::NoticeType$WARNING,
+                                      content = paste0("Round 2: ", note2)))
+  }
 
   ex <- .vi_extras(type, opts, x, d$m, checkpoint)
   if (opts$ci) { x$items$Lower <- ex$itemCI[, 1]; x$items$Upper <- ex$itemCI[, 2] }   # whiskers on the item chart

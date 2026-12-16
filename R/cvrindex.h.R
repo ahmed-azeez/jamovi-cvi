@@ -588,7 +588,7 @@ cvrIndexBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "cvijamovi",
                 name = "cvrIndex",
-                version = c(1,0,2),
+                version = c(1,0,3),
                 options = options,
                 results = cvrIndexResults$new(options=options),
                 data = data,
